@@ -1281,3 +1281,29 @@ This project is licensed under the [AGPL-3.0 License](LICENSE).
 Thanks to all users who use and support this project!
 
 If this project helps you, please give it a Star ⭐!
+
+
+## API Versioning
+
+### Kiro-account-manager's approach
+| Method | Example | When to Use |
+|--------|---------|------------|
+| **URI path** ✅ | `/api/v1/items`, `/api/v2/items` | **Default** — clean, cacheable |
+| Header | `Accept: application/vnd.repo+json;version=2` | GraphQL, or when path is sacred |
+| Query param | `/api/items?version=2` | Internal, never public |
+
+### Deprecation policy
+1. Old version runs alongside new for **at least one minor release**
+2. Add `Deprecation: true` + `Sunset: <date>` headers
+3. Announce in changelog, Discord, email
+4. Remove after sunset date — old clients get 410 Gone
+
+### Example
+```http
+GET /api/v1/items HTTP/1.1
+
+HTTP/1.1 200 OK
+Deprecation: true
+Sunset: Fri, 30 Jun 2026 23:59:59 GMT
+Link: </api/v2/items>; rel="alternate"
+```
