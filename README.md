@@ -1307,3 +1307,21 @@ Deprecation: true
 Sunset: Fri, 30 Jun 2026 23:59:59 GMT
 Link: </api/v2/items>; rel="alternate"
 ```
+
+
+## Development Setup
+
+### IDE Setup (IntelliJ IDEA)
+1. Install: **Lombok**, **Spring Boot**, **Database Tools**
+2. Open as Maven/Gradle project
+3. Run config: `Kiro-account-managerApplication.main()` with VM options `-Dspring.profiles.active=dev`
+
+### VS Code
+- Extensions: Language Support for Java, Spring Boot Extension Pack, Lombok
+- Debug launch config in `.vscode/launch.json`
+
+### Git Hooks
+We use [pre-commit](https://pre-commit.com/) for linting.
+```bash
+pre-commit install
+```
